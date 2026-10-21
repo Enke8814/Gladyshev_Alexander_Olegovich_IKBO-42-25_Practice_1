@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- VFS с несколькими уровнями вложенности файлов и каталогов. -->
+<vfs owner="root">
+  <dir name="etc" owner="root">
+    <file name="hostname">emulator</file>
+    <file name="hosts">
+      127.0.0.1 localhost
+      127.0.1.1 emulator
+    </file>
+  </dir>
+  <dir name="home" owner="root">
+    <dir name="student" owner="student">
+      <file name="notes.txt" owner="student">
+        Заметки студента.
+        Вторая строка заметок.
+      </file>
+      <dir name="projects" owner="student">
+        <dir name="emulator" owner="student">
+          <file name="main.py" owner="student">
+            print("hello")
+          </file>
+          <file name="README.md" owner="student">
+            # Эмулятор
+          </file>
+        </dir>
+        <dir name="empty" owner="student"/>
+      </dir>
+    </dir>
+    <dir name="guest" owner="guest">
+      <file name="hello.txt" owner="guest">Привет от гостя</file>
+    </dir>
+  </dir>
+  <dir name="var" owner="root">
+    <dir name="log" owner="root">
+      <dir name="app" owner="root">
+        <file name="app.log">
+          [info] запуск
+          [error] что-то пошло не так
+        </file>
+        <file name="data.bin" encoding="base64">AAECAwQFBgcICQoLDA0ODw==</file>
+      </dir>
+    </dir>
+  </dir>
+  <dir name="tmp" owner="root"/>
+</vfs>

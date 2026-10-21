@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ошибка формата: не закрыт тег <dir>. -->
+<vfs>
+  <dir name="home">
+    <file name="a.txt">текст</file>
+</vfs>
