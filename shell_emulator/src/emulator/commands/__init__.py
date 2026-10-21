@@ -5,8 +5,9 @@
 """
 
 from emulator.commands.builtins import cmd_exit
+from emulator.commands.files import cmd_cat, cmd_find
+from emulator.commands.navigation import cmd_cd, cmd_ls
 from emulator.commands.service import cmd_vfs_info
-from emulator.commands.stubs import cmd_cd, cmd_ls
 
 
 def build_registry():
@@ -14,6 +15,8 @@ def build_registry():
     return {
         "ls": cmd_ls,
         "cd": cmd_cd,
+        "cat": cmd_cat,
+        "find": cmd_find,
         "exit": cmd_exit,
         "vfs-info": cmd_vfs_info,
     }

@@ -1,0 +1,38 @@
+# Стартовый скрипт этапа 4: ls, cd, cat, find на VFS deep.xml.
+# Запуск: ./run.sh --vfs vfs/deep.xml --script scripts/stage4_commands.txt
+
+# --- ls: текущий каталог, путь, подробный формат, несколько путей, файл
+ls
+ls /home
+ls -l /home/student
+ls /etc /tmp
+ls /etc/hosts
+
+# --- cd: абсолютный путь, относительный, «..», «.», без аргументов
+cd /home/student
+ls
+cd projects/emulator
+ls -l
+cd ../..
+cd ./projects
+cd
+ls
+
+# --- cat: один файл, несколько файлов, относительный путь, двоичный файл
+cat /etc/hostname
+cat /etc/hostname /etc/hosts
+cd /home/student
+cat notes.txt
+cat /var/log/app/data.bin
+cd
+
+# --- find: всё дерево, от каталога, по шаблону имени, по типу
+find /etc
+find /home -type d
+find / -name *.txt
+find /var -name *.log -type f
+cd /home/student
+find -name *.py
+
+# --- ошибка (полный список ошибок — в stage4_errors.txt):
+cat /etc
