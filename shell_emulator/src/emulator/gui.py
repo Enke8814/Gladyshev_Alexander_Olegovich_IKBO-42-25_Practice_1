@@ -11,6 +11,8 @@ FOREGROUND = "#d4d4d4"
 ERROR_COLOR = "#f48771"
 PROMPT_COLOR = "#6a9955"
 WINDOW_SIZE = "860x520"
+STEP_DELAY_MS = 200
+INFO_COLOR = "#9cdcfe"
 
 
 class EmulatorWindow:
@@ -37,6 +39,7 @@ class EmulatorWindow:
         )
         output.tag_configure("error", foreground=ERROR_COLOR)
         output.tag_configure("prompt", foreground=PROMPT_COLOR)
+        output.tag_configure("info", foreground=INFO_COLOR)
         output.pack(fill="both", expand=True)
         return output
 
@@ -88,6 +91,45 @@ class EmulatorWindow:
         self.prompt_label.configure(text=self.shell.prompt())
         return result.ok
 
+    def show_lines(self, lines, tag=None):
+        """Вывести список служебных строк."""
+        for line in lines:
+            self.write(line + "\n", tag)
+
+    def start_script(self, commands):
+        """Запустить пошаговое выполнение стартового скрипта.
+
+        Каждая команда отображается вместе с приглашением, как при ручном
+        вводе. Выполнение останавливается на первой ошибке.
+        """
+        self.entry.configure(state="disabled")
+        self.write("[script] выполнение стартового скрипта\n", "info")
+        self.root.after(STEP_DELAY_MS, self._script_step, commands, 0)
+
+    def _script_step(self, commands, index):
+        """Выполнить одну команду скрипта и запланировать следующую."""
+        if self.closed:
+            return
+        if index >= len(commands):
+            self._finish_script("стартовый скрипт выполнен", "info")
+            return
+        number, line = commands[index]
+        if not self.run_line(line):
+            self._finish_script(
+                f"выполнение прервано: ошибка в строке {number}", "error"
+            )
+            return
+        if not self.closed:
+            self.root.after(
+                STEP_DELAY_MS, self._script_step, commands, index + 1
+            )
+
+    def _finish_script(self, message, tag):
+        """Сообщить о завершении скрипта и вернуть управление пользователю."""
+        self.write(f"[script] {message}\n", tag)
+        self.entry.configure(state="normal")
+        self.entry.focus_set()
+
     def close(self, code=0):
         """Закрыть окно эмулятора с указанным кодом завершения."""
         self.exit_code = code
@@ -95,9 +137,16 @@ class EmulatorWindow:
         self.root.destroy()
 
 
-def run_app(shell):
-    """Создать окно, запустить цикл событий и вернуть код завершения."""
+def run_app(startup):
+    """Создать окно, запустить цикл событий и вернуть код завершения.
+
+    startup — объект Startup с оболочкой, сообщениями и скриптом.
+    """
     root = tk.Tk()
-    window = EmulatorWindow(root, shell)
+    window = EmulatorWindow(root, startup.shell)
+    window.show_lines(startup.info, "info")
+    window.show_lines(startup.errors, "error")
+    if startup.script:
+        window.start_script(startup.script)
     root.mainloop()
     return window.exit_code
