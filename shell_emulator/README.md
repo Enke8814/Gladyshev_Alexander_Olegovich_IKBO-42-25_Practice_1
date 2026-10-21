@@ -211,12 +211,12 @@ hello: команда не найдена
 student@ubuntu:/home$ exit
 ```
 
-Стартовый скрипт `scripts/stage2_error.txt` (останавливается на строке 3):
+Стартовый скрипт `scripts/stage2_error.txt` (останавливается на строке 3,
+`./run.sh --vfs vfs/minimal.xml --script scripts/stage2_error.txt`):
 
 ```
 [script] выполнение стартового скрипта
-student@ubuntu:/$ ls /etc
-[заглушка] команда: ls, аргументы: /etc
+student@ubuntu:/$ ls /
 student@ubuntu:/$ cd a b
 cd: слишком много аргументов
 [script] выполнение прервано: ошибка в строке 3
