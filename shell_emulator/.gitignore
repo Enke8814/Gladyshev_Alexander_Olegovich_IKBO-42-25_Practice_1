@@ -1,0 +1,21 @@
+# Служебные файлы Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Артефакты сборки
+build/
+dist/
+
+# Настройки редакторов
+.vscode/
+.idea/
+*.swp
+*~
+
+# Архивы
+*.zip
+*.tar
+*.tar.gz
