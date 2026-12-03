@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- VFS с несколькими файлами в корне, включая двоичный (base64). -->
+<vfs owner="root">
+  <file name="readme.txt" owner="student">
+    Добро пожаловать в эмулятор!
+    Это текстовый файл в корне VFS.
+  </file>
+  <file name="todo.txt" owner="student">
+    1. сделать этап 3
+    2. сделать этап 4
+  </file>
+  <file name="hello.sh" owner="root">
+    #!/bin/sh
+    echo "Hello from VFS"
+  </file>
+  <file name="pixel.png" owner="root" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==</file>
+</vfs>
