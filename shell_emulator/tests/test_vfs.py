@@ -8,10 +8,10 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 
-from emulator.app import prepare_startup  # noqa: E402
-from emulator.config import Config  # noqa: E402
-from emulator.shell import Shell  # noqa: E402
-from emulator.vfs import VfsError, load_vfs, resolve_path  # noqa: E402
+from emulator.app import prepare_startup
+from emulator.config import Config
+from emulator.shell import Shell
+from emulator.vfs import VfsError, load_vfs, resolve_path
 
 VFS_DIR = os.path.join(HERE, "..", "vfs")
 
