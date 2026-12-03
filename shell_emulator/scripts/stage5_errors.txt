@@ -1,0 +1,13 @@
+# Ошибки команды chown. Скрипт останавливается на первой ошибке,
+# поэтому строки ниже удобно вводить по одной вручную в эмуляторе.
+# Запуск: ./run.sh --vfs vfs/deep.xml --script scripts/stage5_errors.txt
+#
+# chown                    -> chown: пропущен операнд (владелец и файл)
+# chown guest              -> chown: пропущен операнд (файл)
+# chown 1bad /etc          -> chown: неверный владелец: «1bad»
+# chown -x guest /etc      -> chown: неверный ключ -- «x»
+# chown guest /etc /nope   -> chown: /nope: нет такого файла или каталога
+#                             (владелец /etc при этом не меняется)
+
+chown guest /etc /nope
+ls -l /

@@ -13,5 +13,8 @@
     #!/bin/sh
     echo "Hello from VFS"
   </file>
-  <file name="pixel.png" owner="root" encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==</file>
+  <file name="pixel.png" owner="root" encoding="base64">
+    iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGMA
+    AQAABQABDQottAAAAABJRU5ErkJggg==
+  </file>
 </vfs>

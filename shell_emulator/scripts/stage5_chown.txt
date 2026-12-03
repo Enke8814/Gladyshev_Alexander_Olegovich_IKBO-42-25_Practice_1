@@ -1,0 +1,33 @@
+# Стартовый скрипт этапа 5: команда chown (изменения только в памяти).
+# Запуск: ./run.sh --vfs vfs/deep.xml --script scripts/stage5_chown.txt
+
+# --- владелец до изменений
+ls -l /etc
+
+# --- chown для одного файла
+chown guest /etc/hosts
+ls -l /etc
+
+# --- формат владелец:группа и несколько путей сразу
+chown root:wheel /etc/hostname /home/guest
+ls -l /etc
+ls -l /home
+
+# --- относительный путь
+cd /home/student
+chown guest notes.txt
+ls -l
+
+# --- рекурсивно (-R) для всего каталога
+ls -l /var/log/app
+chown -R admin /var
+ls -l /var
+ls -l /var/log/app
+
+# --- без -R меняется только сам каталог
+chown nobody /home/student/projects
+ls -l /home/student
+ls -l /home/student/projects
+
+# --- ошибка: неверное имя владельца (скрипт останавливается здесь)
+chown 1bad /etc/hosts
