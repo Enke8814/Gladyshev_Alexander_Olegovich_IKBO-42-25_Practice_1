@@ -7,8 +7,8 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 
-from emulator.shell import Shell  # noqa: E402
-from emulator.vfs import load_vfs  # noqa: E402
+from emulator.shell import Shell
+from emulator.vfs import load_vfs
 
 DEEP_VFS = os.path.join(HERE, "..", "vfs", "deep.xml")
 

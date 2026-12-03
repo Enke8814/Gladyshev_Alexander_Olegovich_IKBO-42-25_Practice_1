@@ -9,10 +9,10 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
 )
 
-from emulator.app import prepare_startup  # noqa: E402
-from emulator.config import debug_lines, parse_args  # noqa: E402
-from emulator.errors import ShellError  # noqa: E402
-from emulator.script import load_script  # noqa: E402
+from emulator.app import prepare_startup
+from emulator.config import debug_lines, parse_args
+from emulator.errors import ShellError
+from emulator.script import load_script
 
 
 class ConfigTest(unittest.TestCase):

@@ -8,9 +8,9 @@ sys.path.insert(
     0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
 )
 
-from emulator.parser import parse_line  # noqa: E402
-from emulator.shell import Shell  # noqa: E402
-from emulator.system_info import window_title  # noqa: E402
+from emulator.parser import parse_line
+from emulator.shell import Shell
+from emulator.system_info import window_title
 
 
 class ParserTest(unittest.TestCase):

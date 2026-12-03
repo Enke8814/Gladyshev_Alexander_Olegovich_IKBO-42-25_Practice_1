@@ -19,7 +19,7 @@ from __future__ import annotations
 import base64
 import binascii
 import textwrap
-import xml.etree.ElementTree as ElementTree
+import xml.etree.ElementTree as element_tree
 from dataclasses import dataclass, field
 
 from emulator.errors import ShellError
@@ -131,10 +131,10 @@ class Vfs:
 def load_vfs(path):
     """Загрузить VFS из XML-файла; при ошибке выбросить VfsError."""
     try:
-        tree = ElementTree.parse(path)
+        tree = element_tree.parse(path)
     except FileNotFoundError as error:
         raise VfsError(f"файл VFS не найден: {path}") from error
-    except ElementTree.ParseError as error:
+    except element_tree.ParseError as error:
         raise VfsError(f"неверный формат VFS (ошибка XML): {error}") from error
     except OSError as error:
         raise VfsError(f"не удалось прочитать VFS {path}: {error}") from error
